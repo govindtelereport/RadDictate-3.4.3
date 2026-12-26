@@ -290,20 +290,20 @@ jobs:
           Write-Host "HANDY_VC_REDIST_DIRS=$dirs"
           Add-Content -Path $env:GITHUB_ENV -Value "HANDY_VC_REDIST_DIRS=$dirs"
 
-      # The lib test executable links transcribe-cpp/ggml dynamically and uses the
-      # VS toolset's VC++ runtime. Putting transcribe-libs on PATH alone is not
-      # enough because Windows searches C:\Windows\System32 BEFORE PATH and loads
-      # an older system msvcp140.dll (0xc0000139 STATUS_ENTRYPOINT_NOT_FOUND).
-      # Copy both the staged DLLs and matching VC++ redist DLLs next to the test
-      # executable so Windows resolves them first.
+# The lib test executable links transcribe-cpp/ggml dynamically and pulls in
+      # tauri-plugin-dialog/rfd, which imports TaskDialogIndirect from comctl32.dll
+      # v6.0. tauri-build only embeds the Common Controls v6 manifest into bin
+      # targets (not `cargo test --lib`), causing Windows to load comctl32 v5.82
+      # and fail at startup with 0xc0000139 (STATUS_ENTRYPOINT_NOT_FOUND).
+      # Stage the runtime DLLs next to the built test exe, embed the ComCtl32 v6
+      # manifest with mt.exe, and run the test binary directly so Cargo doesn't
+      # relink and strip the manifest.
       - name: Run Rust library regression tests (Windows x64)
         if: contains(inputs.platform, 'windows') && contains(inputs.target, 'x86_64-pc-windows-msvc')
         shell: pwsh
         run: |
           $libs = Join-Path $env:GITHUB_WORKSPACE 'src-tauri\transcribe-libs'
           $env:PATH = "$libs;$env:PATH"
-          # Pre-build the test binary so build.rs stages the runtime DLLs and we can
-          # locate the exact output directory of the compiled test executable.
           $cargoJson = cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --no-run --message-format=json-render-diagnostics
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path $libs)) { throw "Expected staged runtime DLLs at $libs" }
@@ -326,10 +326,54 @@ jobs:
             }
           }
 
+          $manifestPath = "$testExe.manifest"
+          $manifestXml = @'
+          <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+            <dependency>
+              <dependentAssembly>
+                <assemblyIdentity
+                  type="win32"
+                  name="Microsoft.Windows.Common-Controls"
+                  version="6.0.0.0"
+                  processorArchitecture="*"
+                  publicKeyToken="6595b64144ccf1df"
+                  language="*"
+                />
+              </dependentAssembly>
+            </dependency>
+          </assembly>
+          '@
+          Set-Content -Path $manifestPath -Value $manifestXml -Encoding utf8NoBOM
+
+          $sdkBin = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $mt = Get-ChildItem "$sdkBin\10.0.*\x64\mt.exe" -ErrorAction SilentlyContinue |
+            Sort-Object FullName | Select-Object -Last 1
+          if ($mt) {
+            Write-Host "Embedding Common Controls v6 manifest via $($mt.FullName)"
+            & $mt.FullName -nologo -manifest $manifestPath "-outputresource:$($testExe);#1"
+            if ($LASTEXITCODE -ne 0) { throw "mt.exe failed to embed Common Controls v6 manifest" }
+            Remove-Item -Path $manifestPath -Force -ErrorAction SilentlyContinue
+          } else {
+            Write-Host "mt.exe not found; using external side-by-side manifest at $manifestPath"
+          }
+
           Write-Host "Runtime DLLs staged next to test executable (${testDir}):"
           Get-ChildItem $testDir -Filter *.dll | Sort-Object Name | ForEach-Object { Write-Host "  $($_.Name)" }
-          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked -- --nocapture
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $manifestDir = Join-Path $env:GITHUB_WORKSPACE 'src-tauri'
+          $env:CARGO_MANIFEST_DIR = $manifestDir
+          Push-Location $manifestDir
+          try {
+            & $testExe --nocapture
+            $testExit = $LASTEXITCODE
+          } finally {
+            Pop-Location
+          }
+          if ($testExit -ne 0) {
+            Write-Error ("Rust lib test executable exited with code {0} (0x{1:X8})" -f $testExit, ($testExit -band 0xFFFFFFFF))
+            exit $testExit
+          }
 
       - name: import Apple Developer Certificate
         if: contains(inputs.platform, 'macos') && inputs.sign-binaries
