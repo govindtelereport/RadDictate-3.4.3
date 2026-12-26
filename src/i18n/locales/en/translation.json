@@ -1,0 +1,1285 @@
+{
+  "tray": {
+    "settings": "Settings...",
+    "checkUpdates": "Check for Updates...",
+    "copyLastTranscript": "Copy Last Transcript",
+    "unloadModel": "Unload Model",
+    "model": "Model",
+    "quit": "Quit",
+    "cancel": "Cancel",
+    "secureInputWarning": "⚠ Shortcuts blocked by Secure Input",
+    "language": "Language",
+    "autoLanguage": "Auto",
+    "otherLanguages": "Other Languages"
+  },
+  "sidebar": {
+    "general": "General",
+    "models": "Models",
+    "dictation": "Dictation",
+    "advanced": "Advanced",
+    "postProcessing": "Post Process",
+    "history": "History",
+    "debug": "Debug",
+    "about": "About"
+  },
+  "onboarding": {
+    "customModelDescription": "Not officially supported",
+    "migration": {
+      "title": "Your models need an update",
+      "description": "RadDictate now uses a newer kind of model. Download the new version to keep transcribing. Old versions will be removed.",
+      "replaces": "Replaces {{name}}",
+      "oldFormat": "Old format",
+      "failed": "Download failed",
+      "retry": "Try again",
+      "chooseAnother": "Choose a different model",
+      "download": "Download models ({{size}})",
+      "continue": "Continue"
+    },
+    "models": {
+      "small": {
+        "name": "Whisper Small",
+        "description": "Fast and fairly accurate."
+      },
+      "medium": {
+        "name": "Whisper Medium",
+        "description": "Good accuracy, medium speed"
+      },
+      "turbo": {
+        "name": "Whisper Turbo",
+        "description": "Balanced accuracy and speed."
+      },
+      "large": {
+        "name": "Whisper Large",
+        "description": "Good accuracy, but slow."
+      },
+      "breeze-asr": {
+        "name": "Breeze ASR",
+        "description": "Optimized for Taiwanese Mandarin. Code-switching support."
+      }
+    },
+    "errors": {
+      "selectModel": "Failed to select model"
+    },
+    "permissions": {
+      "microphone": {
+        "name": "Microphone",
+        "why": "So RadDictate can hear you. Audio is turned into text on this computer and never uploaded."
+      },
+      "accessibility": {
+        "name": "Accessibility",
+        "why": "So your shortcut works in every app, and RadDictate can type the text where your cursor is."
+      },
+      "errors": {
+        "checkFailed": "Failed to check permissions. Please try again.",
+        "requestFailed": "Failed to request permission. Please try again."
+      },
+      "titleMac": "Two permissions, then you're set",
+      "titleWindows": "One permission, then you're set",
+      "subtitleMac": "macOS asks before any app can listen or type.",
+      "subtitleWindows": "Windows asks before any app can listen.",
+      "allow": "Allow",
+      "openSettings": "Open settings",
+      "allowed": "Allowed",
+      "waiting": "Waiting",
+      "turnOnMac": "Turn on RadDictate in System Settings, then come back here.",
+      "turnOnWindows": "Turn on microphone access in Windows Settings, then come back here.",
+      "hintBoth": "Allow both to continue",
+      "hintMicrophone": "Allow the microphone to continue",
+      "welcomeBack": "Welcome back. Picking up where you left off.",
+      "relaunch": "Shortcut not responding after this? <relaunch>Relaunch RadDictate</relaunch> and you'll land right back here."
+    },
+    "shell": {
+      "back": "Back",
+      "continue": "Continue",
+      "progress": "Step {{step}} of {{count}}"
+    },
+    "welcome": {
+      "title": "Speak instead of typing, in any app",
+      "subtitle": "Pick the languages you will dictate in",
+      "languagesLabel": "Languages",
+      "noMatch": "No language matches “{{query}}”. RadDictate's models cover about 100 languages; more are in settings.",
+      "appLanguage": "App language",
+      "menusIn": "Menus in <b>{{language}}</b>",
+      "chinese": {
+        "question": "You speak {{languages}}. Which characters should RadDictate write?",
+        "label": "Chinese characters",
+        "zh-Hans": "Simplified",
+        "zh-Hant": "Taiwan",
+        "zh-HK": "Hong Kong"
+      },
+      "hint": {
+        "pickOne": "Pick at least one language",
+        "weak_one": "{{languages}}: no model hears it well yet",
+        "weak_other": "{{languages}}: no model hears these well yet"
+      }
+    },
+    "download": {
+      "checking": "Checking the download…",
+      "ready": "{{name}} is ready",
+      "failed": "Download stopped",
+      "downloading": "Downloading {{name}}",
+      "progress": "{{done}} of {{total}}",
+      "progressLeft": "{{done}} of {{total}}, {{time}} left",
+      "checkingName": "Checking {{name}}",
+      "checkingDetail": "Making sure the download is complete",
+      "stopped": "{{name}} stopped downloading",
+      "retryDetail": "Retry picks up where it stopped",
+      "retryDownload": "Retry download",
+      "cardProgress": "Downloading {{percent}}%, {{done}} of {{total}}",
+      "timeLeft": "{{time}} left",
+      "speedLeft": "{{speed}}, {{time}} left"
+    },
+    "model": {
+      "title": "Choose a speech model",
+      "subtitle": "The speech model turns your speech into text, right on this computer",
+      "label": "Speech model",
+      "lines": {
+        "recommended": "The best balance of speed and accuracy for your languages",
+        "faster": "Quicker, with a few more mistakes",
+        "accurate": "Fewest mistakes, but slower"
+      },
+      "shorts": {
+        "recommended": "Best balance for you",
+        "faster": "Quicker, a few more mistakes",
+        "accurate": "Fewest mistakes, but slower"
+      },
+      "model": "Model",
+      "showAll": "Show all {{count}} models",
+      "download": "Download {{size}}",
+      "downloadInstead": "Download {{size}} instead",
+      "pauses": "{{name}} pauses at {{percent}}%",
+      "resumeLater": "Pick it again to pick up where it left off",
+      "hint": "Downloads while you finish setup"
+    },
+    "demo": {
+      "title": "Talk in any app, with one shortcut",
+      "hold": "<0>Click where you’d type.</0> <1>Hold your shortcut and talk.</1> <2>Let go, and your words appear.</2>",
+      "tap": "<0>Click where you’d type.</0> <1>Tap your shortcut and talk.</1> <2>Tap again, and your words appear.</2>",
+      "apps": {
+        "messages": "Messages",
+        "notes": "Notes"
+      },
+      "chat": "Are you still coming tonight?",
+      "noteTitle": "Weekend plans",
+      "screenLabel": "A laptop: someone clicks into an app, presses the shortcut and talks, and the words appear where they clicked.",
+      "change": "Change",
+      "yourShortcut": "Your shortcut is",
+      "pressKeys": "Press the new keys",
+      "addKey": "Now add a key",
+      "cancel": "Cancel",
+      "tryIt": "Try it yourself"
+    },
+    "try": {
+      "title": "Give it a try!",
+      "subtitle": "RadDictate's in the corner to help walk you through it",
+      "noteLabel": "Note",
+      "placeholder": "New note",
+      "hold": "Hold <keys/> and talk.",
+      "tapNext": "Now tap <keys/> once, then talk.",
+      "letGo": "Let go of <keys/> when you're done.",
+      "tapAgain": "Tap <keys/> again when you're done.",
+      "watch": "Watch the note.",
+      "changeKeys": "Change your shortcut, {{keys}}",
+      "doneHold": "High five! That's holding.",
+      "doneHoldNext": "Next, the hands-free way.",
+      "doneTap": "Up top! That's tapping.",
+      "doneTapNext": "Now try holding them while you talk.",
+      "giveFive": "You got it! Give me five",
+      "highFive": "High five",
+      "slowLine": "{{name}} took {{wait}} on this computer. <faster>Try a faster model</faster>",
+      "nothingTyped": "Hmm, nothing landed.",
+      "nothingTypedSub": "Click into the note first, then try again.",
+      "silent": "I didn't hear anything.",
+      "silentSub": "No sound came from this microphone. Try another:",
+      "noWords": "I didn't catch any words.",
+      "noWordsSub": "Try again, and say a whole sentence.",
+      "finish": "Finish",
+      "skip": "Skip",
+      "seconds": "{{value}}s"
+    },
+    "done": {
+      "title": "You're all set",
+      "subMac": "RadDictate's in your menu bar now. Hold or tap <keys/> in any app to talk.",
+      "subTray": "RadDictate's in your system tray now. Hold or tap <keys/> in any app to talk.",
+      "hint": "You can change these later in Settings",
+      "highFiveLabel": "High five",
+      "atLogin": "Start RadDictate when I log in",
+      "finish": "Done",
+      "panel": {
+        "name": "RadDictate",
+        "ready": "Ready",
+        "languages": "Languages",
+        "model": "Speech model",
+        "shortcut": "Shortcut",
+        "changeLanguages": "Change languages, {{languages}}",
+        "changeModel": "Change speech model, {{model}}"
+      }
+    },
+    "linux": {
+      "tryIt": "Not working? <guide>Linux setup guide</guide>",
+      "done": "Not working in other apps? <guide>Linux setup guide</guide>"
+    }
+  },
+  "modelTable": {
+    "tags": {
+      "preview": "Live preview",
+      "previewTitle": "Shows your words in the Live overlay while you talk, then types them when you stop",
+      "translate": "Translates",
+      "translateTitle": "Can turn what you say into English text. Turn it on in settings"
+    },
+    "rubric": {
+      "gradeTitle": "{{language}} accuracy: {{grade}}",
+      "accuracyTitle": "{{language}} accuracy",
+      "overallTitle": "Accuracy in your languages: {{grade}}",
+      "overall": "Accuracy in your languages",
+      "meaning": {
+        "A": "Very few mistakes: your words usually come out as you said them",
+        "B": "Some mistakes: expect to fix a word here and there",
+        "C": "Frequent mistakes: some details may get lost",
+        "D": "Many mistakes: expect to check and correct what it types",
+        "F": "Often unclear: much of what you say may come out wrong"
+      },
+      "unsupported": "This model doesn't understand {{language}}, so it can't type it",
+      "unrated": "This model understands {{language}}, but we haven't measured how well yet",
+      "under": "under {{max}}%",
+      "between": "{{min}} to {{max}}%",
+      "over": "{{min}}% or more",
+      "speedTitle": "Speed: {{speed}}",
+      "speedName": {
+        "0": "Very slow",
+        "1": "Slow",
+        "2": "Moderate",
+        "3": "Fast",
+        "4": "Very fast"
+      },
+      "speedMeaning": {
+        "0": "Your words appear after a long wait",
+        "1": "Your words appear after a wait",
+        "2": "Your words appear after a short wait",
+        "3": "Your words appear almost right away",
+        "4": "Your words appear right away"
+      },
+      "speedPreview": "{{meaning}}, with a live preview while you talk",
+      "untimed": "We haven't measured how fast it is yet",
+      "underSeconds": "under {{max}} s",
+      "betweenSeconds": "{{min}} to {{max}} s",
+      "overSeconds": "{{min}} s or more"
+    },
+    "roles": {
+      "recommended": "Recommended",
+      "faster": "Faster",
+      "accurate": "More accurate",
+      "fromAll": "From all models"
+    },
+    "speed": "Speed",
+    "size": "Size",
+    "accuracy": "Accuracy",
+    "search": "Search models",
+    "allLabel": "Speech models",
+    "noMatch": "Nothing matches “{{query}}”. Try a language, or a family like Whisper or Parakeet",
+    "noFilterMatch": "No models match these filters",
+    "speedUntested": "Speed not measured yet",
+    "speedWords": {
+      "0": "Very slow, words appear after a long wait",
+      "1": "Slow, words appear after a wait",
+      "2": "Moderate, words appear after a short wait",
+      "3": "Fast, words appear almost right away",
+      "4": "Very fast, words appear right away"
+    },
+    "speedWordsPreview": {
+      "0": "Very slow, with a live preview while you talk",
+      "1": "Slow, with a live preview while you talk",
+      "2": "Moderate, with a live preview while you talk",
+      "3": "Fast, with a live preview while you talk",
+      "4": "Very fast, with a live preview while you talk"
+    },
+    "missingLanguage": "Missing a language",
+    "allLanguages": "All",
+    "downloadingLine": "Downloading {{percent}}% of {{total}}",
+    "customLine": "Added from your models folder. Not graded.",
+    "legacyLine": "An older download. Not graded."
+  },
+  "languagePicker": {
+    "search": "Search languages",
+    "addAnother": "Add another",
+    "remove": "Remove {{language}}",
+    "alreadyAdded_one": "{{languages}} is already added.",
+    "alreadyAdded_other": "{{languages}} are already added."
+  },
+  "modelSelector": {
+    "custom": "Custom",
+    "streaming": "Streaming",
+    "active": "Active",
+    "noModelsAvailable": "No models available",
+    "verifying": "Verifying {{modelName}}...",
+    "verifyingGeneric": "Verifying...",
+    "downloading": "Downloading {{percentage}}%",
+    "downloadingMultiple": "Downloading {{count}} models...",
+    "modelReady": "Model Ready",
+    "loading": "Loading {{modelName}}...",
+    "loadingGeneric": "Loading...",
+    "modelError": "Model Error",
+    "modelUnloaded": "Model Unloaded",
+    "noModelDownloadRequired": "No Model - Download Required",
+    "downloadSpeed": "{{speed}} MB/s",
+    "lockedWhileTranscribing": "You can switch models once History finishes transcribing."
+  },
+  "settings": {
+    "modelSettings": {
+      "title": "{{model}} Settings"
+    },
+    "general": {
+      "title": "General",
+      "shortcut": {
+        "title": "RadDictate Shortcuts",
+        "description": "Configure keyboard shortcuts to trigger speech-to-text recording",
+        "loading": "Loading shortcuts...",
+        "none": "No shortcuts configured",
+        "notFound": "Shortcut not found",
+        "pressKeys": "Press keys...",
+        "bindings": {
+          "transcribe": {
+            "name": "Transcribe Shortcut",
+            "description": "The keyboard shortcut to record and transcribe your voice."
+          },
+          "cancel": {
+            "name": "Cancel Shortcut",
+            "description": "The keyboard shortcut to cancel the current recording."
+          },
+          "transcribe_with_post_process": {
+            "name": "Post-Processing Hotkey",
+            "description": "Optional: A dedicated hotkey that always applies AI post-processing to your transcription."
+          },
+          "transcribe_api": {
+            "name": "Cloud Dictation Shortcut",
+            "description": "Dictates with the selected cloud speech-to-text provider, whatever the model setting says — for passages the local model struggles with. The main shortcut keeps using the selected model."
+          }
+        },
+        "errors": {
+          "set": "Failed to set shortcut: {{error}}"
+        }
+      },
+      "language": {
+        "title": "Language",
+        "description": "Select the language for speech recognition. Auto will automatically determine the language, while selecting a specific language can improve accuracy for that language.",
+        "searchPlaceholder": "Search languages...",
+        "noResults": "No languages found",
+        "auto": "Auto",
+        "autoUnavailable": {
+          "title": "Auto is disabled",
+          "oneLanguage": "Only one of your languages works with this model",
+          "undetectable": "Not available with {{languages}}",
+          "noMatch": "None of your languages work with this model"
+        },
+        "detectorMissingTitle": "Auto needs a separate download",
+        "detectorMissing": "This model can't tell which language you're speaking. Auto needs a small language detector to figure it out",
+        "stopDetectorDownload": "Stop downloading the language detector"
+      },
+      "preferredLanguages": {
+        "title": "Preferred Languages",
+        "description": "The languages you speak. RadDictate uses them to recommend models.",
+        "noMatch": "No language matches “{{query}}”",
+        "weak": "No model recognizes {{languages}} well yet."
+      },
+      "shortcutActivation": {
+        "title": "Shortcut Behavior",
+        "description": "Choose how the transcribe shortcut starts and stops recording.",
+        "options": {
+          "holdOrToggle": "Auto",
+          "pushToTalk": "Hold",
+          "toggle": "Toggle"
+        },
+        "descriptions": {
+          "hold_or_toggle": "Hold to record or tap to toggle",
+          "push_to_talk": "Records while you hold the shortcut",
+          "toggle": "Tap the shortcut to start recording, tap again to stop"
+        }
+      }
+    },
+    "models": {
+      "title": "Models",
+      "changeLanguages": "Change languages",
+      "sections": {
+        "yours": "On this computer",
+        "fits": "For your languages",
+        "untested": "Untested"
+      },
+      "untestedNote": "Not tested with RadDictate. They may be slower or make more mistakes.",
+      "untestedHidden_one": "{{count}} more model isn’t tuned for dictation. Search to find it.",
+      "untestedHidden_other": "{{count}} more models aren’t tuned for dictation. Search to find one.",
+      "emptyYours": "No models yet. Pick one below: it downloads, then RadDictate uses it.",
+      "showMore": "Show {{count}} more",
+      "showFewer": "Show fewer",
+      "download": "Download and use",
+      "downloadingThenUse": "{{percent}}% of {{total}}, then switches",
+      "loading": "Loading…",
+      "deleteAsk": "Delete {{name}}? It frees {{size}}.",
+      "deleteAskActive": "Delete {{name}}? RadDictate can’t transcribe until you pick another.",
+      "cancel": "Cancel",
+      "deleteModel": "Delete {{name}}",
+      "cancelDownload": "Stop downloading {{name}}",
+      "legend": {
+        "open": "How models are graded",
+        "accuracyNote": "For each of your languages: how many words a model got wrong in our test recordings.",
+        "speedNote": {
+          "accelerated": "How long 30 seconds of speech takes to type out on our test laptop’s graphics chip. This computer may differ.",
+          "cpu": "How long 30 seconds of speech takes to type out on our test laptop’s processor. This computer may differ."
+        },
+        "marks": "? hasn’t been measured yet. — doesn’t hear that language."
+      },
+      "retiredNotice": {
+        "title": "Old models no longer work with RadDictate",
+        "description": "They're taking up {{size}} on your computer.",
+        "delete": "Delete models",
+        "deleteFailed": "Some old models couldn't be deleted. Check the log for details."
+      },
+      "rescan": {
+        "label": "Rescan",
+        "tooltip": "Rescan for models added to the models folder or Hugging Face cache outside RadDictate"
+      }
+    },
+    "languages": {
+      "title": "Languages"
+    },
+    "sound": {
+      "title": "Sound",
+      "microphone": {
+        "title": "Microphone",
+        "description": "Select your preferred microphone device",
+        "placeholder": "Select microphone...",
+        "loading": "Loading..."
+      },
+      "channel": {
+        "title": "Input Channel",
+        "description": "Select which input channel to record from. Use this if your audio interface has multiple inputs.",
+        "average": "Average all channels",
+        "channel": "Channel {{n}}"
+      },
+      "audioFeedback": {
+        "label": "Audio Feedback",
+        "description": "Play sound when recording starts and stops"
+      },
+      "outputDevice": {
+        "title": "Output Device",
+        "description": "Select your preferred audio output device for feedback sounds",
+        "placeholder": "Select output device...",
+        "loading": "Loading..."
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "Adjust the volume of audio feedback sounds"
+      }
+    },
+    "advanced": {
+      "groups": {
+        "app": "App",
+        "output": "Output",
+        "transcription": "Transcription",
+        "history": "History",
+        "experimental": "Experimental",
+        "medicalDictation": "Medical Dictation (MedASR)"
+      },
+      "experimentalToggle": {
+        "label": "Experimental Features",
+        "description": "Enable experimental features that are still in development."
+      },
+      "lazyStreamClose": {
+        "label": "Keep Mic Open Between Transcriptions",
+        "description": "Keeps the microphone stream open for 30 seconds after recording stops, reducing latency for back-to-back transcriptions. May degrade Bluetooth audio quality while active."
+      },
+      "airpodsMode": {
+        "label": "AirPods Mode",
+        "description": "Automatically switches AirPods to the Mac for transcription when an iPhone is playing audio. Without this, recordings can come back silent."
+      },
+      "acceleration": {
+        "transcribe": {
+          "title": "Hardware Acceleration",
+          "description": "Choose the hardware used for transcription. Auto uses the GPU when available and falls back to the CPU."
+        },
+        "gpuDevice": {
+          "auto": "Auto"
+        }
+      },
+      "startHidden": {
+        "label": "Start Hidden",
+        "description": "Launch without opening the window.",
+        "needsTray": "Needs the tray icon. Without it, closing the window quits RadDictate."
+      },
+      "autostart": {
+        "label": "Launch on Startup",
+        "description": "Automatically start RadDictate when you log in to your computer."
+      },
+      "showTrayIcon": {
+        "label": "Show Tray Icon",
+        "description": "Display the RadDictate icon in the system tray. When it's off, closing the window quits RadDictate.",
+        "descriptionMacos": "Display the RadDictate icon in the menu bar. When it's off, RadDictate stays in the Dock."
+      },
+      "overlay": {
+        "style": {
+          "title": "Overlay",
+          "description": "Choose the recording overlay: None hides it, Minimal shows a compact pill, Live shows transcription in real time as you speak (streaming-capable models only — look for the Streaming badge in the model picker). On Linux 'None' is recommended.",
+          "options": {
+            "none": "None",
+            "minimal": "Minimal",
+            "live": "Live"
+          }
+        },
+        "position": {
+          "title": "Overlay Position",
+          "description": "Where the overlay appears on screen during recording and transcription.",
+          "options": {
+            "bottom": "Bottom",
+            "top": "Top"
+          }
+        }
+      },
+      "pasteMethod": {
+        "title": "Paste Method",
+        "description": "Choose how text is inserted. Direct: simulates typing via system input. None: skips paste, only updates history/clipboard.",
+        "options": {
+          "clipboard": "Clipboard ({{modifier}}+V)",
+          "clipboardCtrlShiftV": "Clipboard (Ctrl+Shift+V)",
+          "clipboardShiftInsert": "Clipboard (Shift+Insert)",
+          "direct": "Direct",
+          "none": "None",
+          "externalScript": "External Script"
+        },
+        "externalScriptPlaceholder": "/path/to/your/script.sh"
+      },
+      "typingTool": {
+        "title": "Typing Tool",
+        "description": "Choose which Linux typing tool to use for Direct paste method. Auto will automatically detect and use the best available tool for your system.",
+        "options": {
+          "auto": "Auto (Recommended)"
+        }
+      },
+      "clipboardHandling": {
+        "title": "Clipboard Handling",
+        "description": "Don't Modify Clipboard preserves your current clipboard contents after transcription. Copy to Clipboard leaves the transcription result in your clipboard after pasting.",
+        "options": {
+          "dontModify": "Don't Modify Clipboard",
+          "copyToClipboard": "Copy to Clipboard"
+        }
+      },
+      "autoSubmit": {
+        "title": "Auto Submit",
+        "description": "Automatically send the selected key combination after text insertion. Cmd+Enter applies on macOS, while Windows/Linux use Super+Enter.",
+        "options": {
+          "off": "Off",
+          "enter": "Enter",
+          "cmdEnter": "Cmd+Enter",
+          "superEnter": "Super+Enter",
+          "ctrlEnter": "Ctrl+Enter"
+        }
+      },
+      "translateToEnglish": {
+        "label": "Translate to English",
+        "description": "Automatically translate speech from other languages to English during transcription."
+      },
+      "modelUnload": {
+        "title": "Unload Model",
+        "description": "Automatically free GPU/CPU memory when the model hasn't been used for the specified time",
+        "options": {
+          "never": "Never",
+          "immediately": "Immediately",
+          "min2": "After 2 minutes",
+          "min5": "After 5 minutes",
+          "min10": "After 10 minutes",
+          "min15": "After 15 minutes",
+          "hour1": "After 1 hour",
+          "sec15": "After 15 seconds (Debug)"
+        }
+      },
+      "customWords": {
+        "title": "Custom Words",
+        "description": "Help supported models recognize names and specialized terms. Fuzzy correction is currently limited to words using A–Z and numbers.",
+        "placeholder": "Add a word",
+        "add": "Add",
+        "remove": "Remove {{word}}",
+        "duplicate": "\"{{word}}\" already exists",
+        "enabledTitle": "Use Custom Vocabulary",
+        "enabledDescription": "Enable or disable custom vocabulary prompts and local fuzzy word correction independently from medical phrase replacements.",
+        "edit": "Edit {{word}}",
+        "editLabel": "Edit",
+        "saveEdit": "Save edit",
+        "cancelEdit": "Cancel",
+        "editPlaceholder": "Edit vocabulary term",
+        "removeLabel": "Remove"
+      },
+      "voiceActivityDetection": {
+        "title": "Voice Activity Detection",
+        "description": "Filter silence from ordinary recordings. Continuous MedASR uses VAD to detect activity but preserves silent samples so pause-based segmentation can work; disabling VAD leaves raw audio."
+      },
+      "longFormChunking": {
+        "title": "Continuous Dictation (MedASR)",
+        "description": "Insert each pause-completed MedASR chunk at the current caret while the microphone stays active. Wait for text to appear before moving the caret to another report field. At stop, any remaining text is inserted once; the full transcript is not pasted over the document again."
+      },
+      "languageDetection": {
+        "title": "Limit Auto to My Languages",
+        "description": "Auto only picks from your preferred languages, using a small language detector. Turn this on if Auto keeps choosing a language you don't speak",
+        "downloadHint": "Turning this on downloads a small language detector",
+        "downloadingHint": "Downloading the language detector. Turn this off to cancel"
+      },
+      "vadBackend": {
+        "title": "Voice Activity Backend",
+        "description": "Choose the detector used to filter silence. Earshot is experimental; switch back to Silero if speech is clipped or noise is retained.",
+        "options": {
+          "silero": "Silero",
+          "earshot": "Earshot"
+        }
+      },
+      "fillerWordRemoval": {
+        "title": "Remove Filler Words",
+        "description": "Removes common hesitation words from transcriptions. Turn off to keep them."
+      },
+      "chineseScript": {
+        "title": "Chinese Script",
+        "description": "Writes Mandarin and Cantonese transcriptions in Simplified characters, or in Traditional characters as written in Taiwan or Hong Kong. Other languages are left unchanged.",
+        "options": {
+          "asTranscribed": "As Transcribed",
+          "simplified": "Simplified",
+          "traditionalTw": "Traditional (Taiwan)",
+          "traditionalHk": "Traditional (Hong Kong)"
+        }
+      },
+      "medicalCommandProfiles": {
+        "add": "Add command",
+        "autoSelectDescription": "Choose MedASR, Whisper, Parakeet or a provider-specific profile automatically. Turn this off to select a profile manually.",
+        "autoSelectEditHint": "Automatic matching still chooses the active profile during dictation. This selector only chooses which profile you are editing.",
+        "autoSelectTitle": "Automatically match the active transcription model",
+        "createProfile": "New profile",
+        "delete": "Remove",
+        "deleteProfile": "Delete profile",
+        "description": "Map plain spoken phrases to punctuation, headings, line breaks and other text. These rules do not require curly braces or square brackets.",
+        "duplicate": "Spoken phrases must be unique within a profile.",
+        "enabledDescription": "Apply the selected command mappings to dictation before insertion.",
+        "enabledTitle": "Enable spoken command profiles",
+        "help": "Speak the phrase as written. Use a literal \\n in the replacement to create a line break; longer phrases are matched first.",
+        "hideRules": "Hide rules",
+        "newProfile": "Custom profile",
+        "phrase": "Spoken phrase",
+        "phrasePlaceholder": "e.g. new paragraph",
+        "profileName": "Profile name",
+        "profileToEdit": "Profile to edit",
+        "replacement": "Output text",
+        "replacementPlaceholder": "e.g. \\n",
+        "save": "Save command profiles",
+        "saveError": "Could not save command profiles.",
+        "saved": "Command profiles saved.",
+        "showRules": "Show {{count}} rules",
+        "title": "Spoken Command Profiles",
+        "unsavedChanges": "Unsaved command profile changes.",
+        "validation": "Check profile names, unique phrases, and the command length limits."
+      },
+      "medicalDictation": {
+        "capitalizationDescription": "Capitalise the first letter of each fresh dictation according to the first-letter mode below, and capitalise after a full stop or new line. Turn this off to change no casing at all: text stays exactly as recognised (protected terms excepted) and an editor such as Word can capitalise as you type in Direct paste mode.",
+        "capitalizationTitle": "Enable Medical Capitalization",
+        "chunkingDescription": "These values are consumed by the live segmenter. Audio silence is preserved for segmentation rather than filtered out of MedASR chunks.",
+        "chunkingTitle": "Continuous MedASR Segmentation",
+        "initialCaseDescription": "Smart checks the characters before the caret where supported. Always uppercase or lowercase overrides the insertion context. “Leave to the application” does not change the first letter, so Word can capitalise it as it types (Direct paste mode). Protected terms (below) always keep their casing.",
+        "initialCaseLeave": "Leave to the application (no change)",
+        "initialCaseLowercase": "Always lowercase first letter",
+        "initialCaseSmart": "Smart — use cursor context",
+        "initialCaseTitle": "First letter of a fresh dictation",
+        "initialCaseUppercase": "Always uppercase first letter",
+        "invalidValue": "Enter a whole number from {{min}} to {{max}}.",
+        "maxSegmentDescription": "Hard cap before a segment is cut near a low-energy point. Default: 20 seconds.",
+        "maxSegmentLabel": "Maximum segment duration",
+        "minSpeechDescription": "Minimum accumulated speech before a pause can end a segment.",
+        "minSpeechLabel": "Minimum speech duration",
+        "numberConversionDescription": "Convert spoken ordinals, supported number words, segment/level lists, and plus/minus measurements.",
+        "numberConversionTitle": "Enable Medical Number Conversion",
+        "pauseDescription": "Silence needed to commit a completed dictation segment. Default: 1000 milliseconds.",
+        "pauseLabel": "Pause duration",
+        "phraseEnabledDescription": "Apply your local phrase dictionary to MedASR text. This is independent of Custom Words.",
+        "phraseEnabledTitle": "Enable Medical Phrase Replacements",
+        "preserveSelectionLineBreakDescription": "When the selected text ends with a line break, keep that break after the first dictated chunk. Some editors copy the current line even with no selection; turn this off if it adds an unwanted blank line.",
+        "preserveSelectionLineBreakTitle": "Preserve line break when replacing selected text",
+        "stripPeriodDescription": "Remove MedASR’s automatic final full stop; an explicit {full stop} marker is preserved.",
+        "stripPeriodTitle": "Remove Automatic Final Period",
+        "scrubTitle": "Remove punctuation the model adds",
+        "scrubDescription": "Some models write their own full stops and commas while cleaning up the text (for example Cohere Transcribe). When on, those characters are removed, so only punctuation you dictate as a spoken command appears. Decimals such as 2.5 and the contents of markers are kept; capital letters the model wrote stay as they are."
+      },
+      "medicalMarkerRules": {
+        "add": "Add rule",
+        "addDisabledReason": "Add is disabled until the marker is valid, unique, and the replacement is within 2000 characters. An empty replacement is allowed.",
+        "delete": "Delete rule",
+        "description": "Customize how MedASR markers in {curly braces} and [square brackets] are converted into final report text. Use \\n for a line break and \\n\\n for a paragraph break. Changes apply after transcription.",
+        "duplicate": "Each marker must be unique.",
+        "enabledDescription": "Convert spoken markers such as {full stop}, {newline}, and [Findings]. Turn off to keep markers literal.",
+        "enabledTitle": "Convert Dictation Markers",
+        "help": "For the output, leave it empty to remove a marker. Use the two characters \\n to insert a line break and \\n\\n for a blank line.",
+        "hideRules": "Hide marker rules",
+        "invalidMarker": "Each marker must be enclosed in {curly braces} or [square brackets].",
+        "markerPlaceholder": "Marker, e.g. {full stop} or [Impression]",
+        "replacementLimit": "Replacement text must be 2000 characters or fewer.",
+        "replacementPlaceholder": "Replacement text, e.g. . or \\nImpression\\n",
+        "reset": "Restore defaults",
+        "save": "Save changes",
+        "showRules": "Show marker rules ({{count}})",
+        "tableMarker": "MedASR marker",
+        "tableReplacement": "Replacement",
+        "title": "Medical Dictation Marker Rules",
+        "unsavedChanges": "Unsaved changes — select Save to apply these marker rules."
+      },
+      "medicalPhraseReplacements": {
+        "add": "Add rule",
+        "addDisabledReason": "Add is disabled: enter a unique non-empty phrase (maximum 200 characters), keep replacement text at or below 2,000 characters, and stay below 2,000 rules.",
+        "delete": "Delete",
+        "description": "Correct whole medical phrases without sending dictation to an API. Matching is case-insensitive, whole-phrase, and longer phrases are applied first. Use literal \\n for a line break in an imported replacement.",
+        "duplicate": "Each spoken phrase must be unique (case-insensitive).",
+        "export": "Export TSV",
+        "find": "Spoken phrase",
+        "findPlaceholder": "e.g. HUvue",
+        "help": "Whole phrases only; capitalization of the first letter is retained when possible. Multiline replacements are supported. Import/export uses two TSV columns: spoken phrase and replacement.",
+        "hide": "Hide phrase rules",
+        "import": "Import TSV",
+        "importError": "Could not import the TSV file.",
+        "imported": "Imported {{count}} rules. Save to apply them.",
+        "invalidTsv": "TSV must contain one find phrase and one replacement separated by a tab on each row. A phrase may be at most 200 characters; replacement at most 2000.",
+        "replacement": "Replacement",
+        "replacementPlaceholder": "e.g. HU value or multiline text",
+        "save": "Save phrase rules",
+        "show": "Show phrase rules ({{count}})",
+        "title": "Medical Phrase Replacements",
+        "unsavedChanges": "Unsaved changes — select Save to apply these phrase replacements.",
+        "validation": "Check that every phrase is non-empty and within the length limits."
+      },
+      "sttApi": {
+        "addCustom": "Add custom profile",
+        "advancedSettings": "Request fields and authentication",
+        "apiKey": "API key",
+        "authHeader": "Authentication header",
+        "authHelp": "Leave the auth header blank only for a no-auth local endpoint. Cloud endpoints must use HTTPS.",
+        "authPrefix": "Authentication prefix",
+        "customProfile": "Custom speech-to-text profile",
+        "description": "Use an external transcription service instead of the selected local speech model. Audio is uploaded after recording stops.",
+        "elevenLabsKeytermsNote": "ElevenLabs keyterm prompting is optional and adds a 20% transcription surcharge when at least one valid vocabulary term is sent. Up to 1,000 terms of at most 50 characters and 5 words each are sent; a request with more than 100 terms is billed for at least 20 seconds of audio.",
+        "enabledDescription": "When enabled, RadDictate records locally and sends the completed WAV to the selected provider for transcription.",
+        "enabledTitle": "Use cloud speech-to-text",
+        "endpoint": "Transcription endpoint URL",
+        "endpointModelRequired": "Enter an endpoint URL and model ID before saving.",
+        "fileField": "Audio file field",
+        "keyPlaceholder": "Paste API key",
+        "keySaved": "A key is saved. Enter a new key to replace it.",
+        "language": "Language hint",
+        "languageField": "Language field",
+        "languagePlaceholder": "For example: en, eng or auto",
+        "model": "Model ID",
+        "modelField": "Model field",
+        "omiLanguageWarning": "Dictation modes work in English only. Set the language hint to en or leave it empty, or choose Conversation.",
+        "omiMode": "Omi transcription mode",
+        "omiModeConversation": "Conversation",
+        "omiModeFormatted": "Dictation – formatted report",
+        "omiModeHelp": {
+          "literal": "Writes exactly what you dictate, as a medical report. English only.",
+          "formatted": "Writes what you dictate and formats it as a report, with punctuation and capitalisation. English only.",
+          "conversation": "Transcribes talk between several people in any language. Not meant for dictating reports."
+        },
+        "omiModeLiteral": "Dictation – as spoken",
+        "omiVocabularyNote": "Omi does not accept your custom words in a dictation mode. To apply them anyway, leave “Correct cloud transcripts with my vocabulary” switched on below.",
+        "privacyNote": "Cloud STT uploads the recorded audio. API keys are kept in the local settings store and are not exposed to the webview, but this build does not encrypt that settings file at rest. Confirm provider PHI, retention, data residency and contractual terms before clinical use.",
+        "profileName": "Profile name",
+        "provider": "Provider profile",
+        "removeCustom": "Remove profile",
+        "responseFormat": "Response format value",
+        "responseFormatField": "Response format field",
+        "responseTextField": "Transcript response field (dot path allowed)",
+        "save": "Save settings",
+        "saveError": "Could not save speech-to-text settings.",
+        "saved": "Speech-to-text settings saved.",
+        "saving": "Saving…",
+        "title": "Cloud Speech-to-Text",
+        "vocabularyCorrectionDescription": "After the transcript arrives, it is compared with your custom words and only clear misspellings are repaired: a word that resembles one vocabulary term and no other. Use it for a provider that takes no vocabulary, or as a second check after one that does. Turn it off to keep the provider's text unchanged.",
+        "vocabularyCorrectionTitle": "Correct cloud transcripts with my vocabulary",
+        "vocabularyField": "Vocabulary/context field"
+      }
+    },
+    "dictation": {
+      "groupContinuous": "Continuous dictation",
+      "groupCleanup": "Finished chunk text",
+      "continuousTitle": "Type while you dictate",
+      "continuousDescription": "The recording is cut at each sustained pause and every finished chunk is typed at the caret at once, so the report grows while you speak. Works with every model that is not decoded as a live stream, and with every cloud speech-to-text provider; a cloud provider sends each finished chunk as its own request. Dictation with AI post-processing keeps the whole-recording path.",
+      "pauseTitle": "Pause that finishes a chunk",
+      "pauseDescription": "How long a silence finishes a chunk and has its text typed. Shorter values feel quicker but split words more often; 600 to 1200 ms suits most dictation.",
+      "minSpeechTitle": "Minimum speech duration",
+      "minSpeechDescription": "Minimum accumulated speech before a pause can end a chunk.",
+      "maxSegmentTitle": "Maximum segment duration",
+      "maxSegmentDescription": "Hard cap before a chunk is cut near a low-energy point. Default: 20 seconds.",
+      "stripPeriodTitle": "Remove the automatic final full stop",
+      "stripPeriodDescription": "Remove the model's automatic full stop at the end of every chunk; an explicit {full stop} marker is preserved.",
+      "numberConversionTitle": "Convert dictated numbers",
+      "numberConversionDescription": "Convert spoken ordinals, supported number words, segment/level lists, and plus/minus measurements."
+    },
+    "postProcessing": {
+      "hotkey": {
+        "title": "Hotkey"
+      },
+      "api": {
+        "title": "API",
+        "provider": {
+          "title": "Provider",
+          "description": "Select an OpenAI-compatible or Anthropic-compatible provider."
+        },
+        "apiFormat": {
+          "title": "API Format",
+          "description": "Request format expected by your custom endpoint.",
+          "options": {
+            "openai": "OpenAI Compatible (Chat Completions)",
+            "anthropic": "Anthropic Messages"
+          }
+        },
+        "appleIntelligence": {
+          "unavailable": "Apple Intelligence is not available on this device. Requires an Apple Silicon Mac running macOS Tahoe (26.0) or later with Apple Intelligence enabled in System Settings."
+        },
+        "baseUrl": {
+          "title": "Base URL",
+          "description": "API base URL for the selected provider. Only the custom provider can be edited.",
+          "placeholder": "https://api.openai.com/v1",
+          "placeholderAnthropic": "https://api.anthropic.com/v1"
+        },
+        "apiKey": {
+          "title": "API Key",
+          "description": "API key for the selected provider.",
+          "placeholder": "sk-..."
+        },
+        "model": {
+          "title": "Model",
+          "descriptionCustom": "Provide the model identifier expected by your custom endpoint.",
+          "descriptionDefault": "Choose a model exposed by the selected provider.",
+          "placeholderWithOptions": "Search or select a model",
+          "placeholderNoOptions": "Type a model name",
+          "refreshModels": "Refresh models"
+        }
+      },
+      "prompts": {
+        "title": "Prompt",
+        "selectedPrompt": {
+          "title": "Selected Prompt",
+          "description": "Select a template for refining transcriptions or create a new one. Use ${output} inside the prompt text to reference the captured transcript."
+        },
+        "noPrompts": "No prompts available",
+        "selectPrompt": "Select a prompt",
+        "createNew": "Create New Prompt",
+        "promptLabel": "Prompt Label",
+        "promptLabelPlaceholder": "Enter prompt name",
+        "promptInstructions": "Prompt Instructions",
+        "promptInstructionsPlaceholder": "Write the instructions to run after transcription. Example: Improve grammar and clarity for the following text: ${output}",
+        "promptTip": "Tip: Use <code>${output}</code> to insert the transcribed text in your prompt.",
+        "updatePrompt": "Update Prompt",
+        "deletePrompt": "Delete Prompt",
+        "createPrompt": "Create Prompt",
+        "cancel": "Cancel",
+        "selectToEdit": "Select a prompt above to view and edit its details.",
+        "createFirst": "Click 'Create New Prompt' above to create your first post-processing prompt."
+      }
+    },
+    "history": {
+      "title": "History",
+      "openFolder": "Open Recordings Folder",
+      "loading": "Loading history...",
+      "empty": "No transcriptions yet. Start recording to build your history!",
+      "copyToClipboard": "Copy transcription to clipboard",
+      "copyError": "Failed to copy transcription to clipboard.",
+      "save": "Save transcription",
+      "unsave": "Remove from saved",
+      "delete": "Delete entry",
+      "deleteError": "Failed to delete entry. Please try again.",
+      "retranscribe": "Re-transcribe",
+      "cancelTranscription": "Cancel transcription",
+      "transcribing": "Transcribing...",
+      "transcriptionFailed": "Transcription failed. You can re-transcribe using the retry icon.",
+      "notTranscribed": "Not transcribed. You can transcribe it using the retry icon.",
+      "transcribeFile": "Transcribe File",
+      "mediaFiles": "Audio and video",
+      "fileUnsupported": "Couldn't read audio from {{name}}.",
+      "transcribeFailed": "Transcription failed. Please try again.",
+      "waiting": "Waiting to transcribe",
+      "transcribingPercent": "Transcribing, {{percent}}%",
+      "readingFile": "Reading file...",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "dropTitle": "Drop to transcribe",
+      "dropDescription": "It'll show up in History."
+    },
+    "debug": {
+      "title": "Debug",
+      "logDirectory": {
+        "title": "Log Directory",
+        "description": "Location where log files are stored"
+      },
+      "logLevel": {
+        "title": "Log Level",
+        "description": "Set the verbosity of logging"
+      },
+      "liveLogs": {
+        "title": "Live Logs",
+        "description": "Stream application logs in real time to diagnose issues without opening the log file. Only logs emitted while this panel is open are shown; respects the Log Level setting above.",
+        "live": "Live",
+        "paused": "Paused",
+        "pause": "Pause",
+        "resume": "Resume",
+        "copied": "Copied",
+        "lineCount": "{{count}} lines",
+        "empty": "Waiting for logs… Entries appear here as the app emits them."
+      },
+      "updateChecks": {
+        "label": "Check for Updates",
+        "description": "Automatically check for new versions of RadDictate",
+        "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
+      },
+      "whatsNewPreview": {
+        "title": "Preview What's New",
+        "description": "Open the latest bundled release note without marking it as seen",
+        "button": "Preview",
+        "error": "Failed to preview release notes",
+        "noNotes": "No bundled release notes found"
+      },
+      "onboardingPreview": {
+        "title": "Preview Onboarding",
+        "description": "Preview onboarding screens without changing permissions, models, or completion state",
+        "exitButton": "Exit Preview",
+        "choose": "Choose a screen",
+        "screens": {
+          "welcome": "Welcome",
+          "permissions": "Permissions",
+          "model": "Model",
+          "demo": "Demo",
+          "try": "Try it",
+          "done": "All set"
+        },
+        "modelsButton": "Model Selection",
+        "permissionsButton": "Permissions"
+      },
+      "onboardingRun": {
+        "title": "Run Onboarding",
+        "description": "Go through onboarding for real from the start: it asks for permissions, downloads models and saves your choices",
+        "button": "Start"
+      },
+      "modelMigration": {
+        "title": "Model Migration",
+        "description": "Open the old-format model update screen for real: it downloads replacements, switches models and deletes old files",
+        "button": "Open"
+      },
+      "soundTheme": {
+        "label": "Sound Theme",
+        "description": "Choose a sound theme for recording start and stop feedback"
+      },
+      "wordCorrectionThreshold": {
+        "title": "Word Correction Threshold",
+        "description": "Sensitivity for custom word corrections"
+      },
+      "historyLimit": {
+        "title": "History Limit",
+        "description": "Maximum number of history entries to keep",
+        "entries": "entries"
+      },
+      "recordingRetention": {
+        "title": "Auto-Delete Recordings",
+        "description": "Automatically delete old recordings to save space",
+        "never": "Never",
+        "preserveLimit": "Keep latest {{count}}",
+        "days3": "After 3 days",
+        "weeks2": "After 2 weeks",
+        "months3": "After 3 months",
+        "placeholder": "Select retention period..."
+      },
+      "alwaysOnMicrophone": {
+        "label": "Always-On Microphone",
+        "description": "Keep microphone active for faster response"
+      },
+      "clamshellMicrophone": {
+        "title": "Clamshell Microphone",
+        "description": "Microphone to use when laptop lid is closed"
+      },
+      "postProcessingToggle": {
+        "label": "Post Processing",
+        "description": "Enable AI-powered text refinement after transcription"
+      },
+      "muteWhileRecording": {
+        "label": "Mute While Recording",
+        "description": "Mute system audio during recording"
+      },
+      "appendTrailingSpace": {
+        "label": "Append Trailing Space",
+        "description": "Add a space after pasted transcription"
+      },
+      "keyboardImplementation": {
+        "title": "Keyboard Implementation",
+        "description": "Choose the keyboard shortcut backend.",
+        "bindingsReset": "Keyboard shortcuts were incompatible and reset to defaults"
+      },
+      "pasteDelay": {
+        "title": "Paste Delay (Before)",
+        "description": "Delay (in milliseconds) after copying text, before sending the paste keystroke. Increase if nothing gets pasted."
+      },
+      "pasteDelayAfter": {
+        "title": "Paste Delay (After)",
+        "description": "Delay (in milliseconds) after the paste keystroke, before restoring your previous clipboard. Increase if your old clipboard content is being pasted instead of the transcription."
+      },
+      "holdThreshold": {
+        "title": "Hold Threshold",
+        "description": "Auto mode only: how long (in milliseconds) the shortcut must be held before it counts as a hold instead of a tap. Lower if short holds keep leaving recording on; raise if deliberate taps get treated as holds."
+      },
+      "reliablePaste": {
+        "title": "Reliable Paste (Beta)",
+        "description": "Restore the clipboard only after the target app actually reads the transcription, instead of after a fixed delay. Intended to fix old clipboard content being pasted under system load. Requires a clipboard paste method; macOS and Windows only."
+      },
+      "recordingBuffer": {
+        "title": "Extra Recording Buffer",
+        "description": "Extra time (in milliseconds) to keep recording after you release the key, to capture trailing audio. 0 = no extra buffer."
+      },
+      "languageDetectionWindow": {
+        "title": "Language Detection Audio",
+        "description": "Seconds of speech the language detector hears. Longer is more accurate but slower."
+      },
+      "keyboardDiagnostic": {
+        "title": "Keyboard Diagnostic",
+        "description": "Checks whether keyboard events reach RadDictate. Only event counts are recorded — never which keys you press.",
+        "run": "Run 10s diagnostic",
+        "running": "Listening… press your shortcut a few times (e.g. Option+Space)",
+        "secureInputLabel": "Secure Input",
+        "enabled": "enabled",
+        "disabled": "disabled",
+        "holder": "held by {{name}} (pid {{pid}})",
+        "holderUnknown": "no visible holder",
+        "keyDown": "Key down",
+        "keyUp": "Key up",
+        "flagsChanged": "Modifiers",
+        "mouse": "Mouse",
+        "verdictBlocked": "Secure Input is blocking key events — keyed shortcuts cannot work until it is resolved.",
+        "verdictSuspicious": "Modifier events arrived but no key events — something is suppressing keys even though Secure Input reports disabled. Please report this on GitHub.",
+        "verdictOk": "Key events are reaching RadDictate normally.",
+        "verdictNoEvents": "No events captured — did you press any keys during the test?",
+        "failed": "Diagnostic failed: {{error}}"
+      },
+      "paths": {
+        "appData": "App Data:",
+        "models": "Models:",
+        "settings": "Settings:"
+      }
+    },
+    "about": {
+      "title": "About",
+      "version": {
+        "title": "Version",
+        "description": "Current version of RadDictate"
+      },
+      "whatsNewUpdates": {
+        "label": "Show What's New",
+        "description": "Show release notes after RadDictate updates"
+      },
+      "appDataDirectory": {
+        "title": "App Data Directory",
+        "description": "Location where RadDictate stores its data"
+      },
+      "sourceCode": {},
+      "supportDevelopment": {
+        "title": "Product Development",
+        "description": "RadDictate product information and attribution.",
+        "button": "RadDictate"
+      },
+      "acknowledgments": {
+        "title": "Acknowledgments",
+        "ggml": {
+          "title": "ggml",
+          "description": "High-performance tensor library for on-device machine learning inference",
+          "details": "RadDictate's local speech-to-text is built on transcribe.cpp and ggml. Thanks to the amazing work by Georgi Gerganov and contributors."
+        }
+      },
+      "productIdentity": {
+        "description": "Radiology-focused speech recognition and reporting tools."
+      }
+    },
+    "reportTemplates": {
+      "title": "Report generation",
+      "folder": {
+        "title": "Templates folder",
+        "description": "Where report templates live (.txt, .docx, .html, .rtf). Leave empty to use the app data folder. In SmartCapture, dictate \"use <name> template\" to pick one by voice.",
+        "placeholder": "(App data folder / Templates)",
+        "open": "Open the templates folder"
+      },
+      "rules": {
+        "title": "Report generation rules (your instruction manual)",
+        "description": "Your standing manual for report generation, sent with every request as the system prompt. Edit freely: rules, style, section order, blank-line and spacing requirements - anything the model must always follow.",
+        "placeholder": "Built-in default rules…"
+      },
+      "instruction": {
+        "title": "Extra instruction",
+        "description": "One extra instruction appended to the user message of every generation, on top of the rules manual above.",
+        "placeholder": "e.g. Keep every measurement exactly as dictated."
+      },
+      "model": {
+        "providerTitle": "Report generation provider",
+        "title": "Report generation model",
+        "description": "Report generation can use a different provider and model than AI polish: keep a cheap model for transcript cleanup and a heavier one for full reports. \"Same as AI polish\" follows the post-processing provider.",
+        "sameAsPolish": "Same as AI polish ({{provider}})",
+        "sameModel": "Same model as AI polish ({{model}})",
+        "none": "none selected",
+        "loading": "Loading models…",
+        "reload": "Reload the model list"
+      },
+      "unaddressed": {
+        "title": "Template lines the dictation does not address",
+        "description": "Keep Template is for radiologist-verified normal-default templates only: unmentioned template lines are carried into the report as normal. If a template is not verified, use \"Mark as [not dictated]\" - every untouched line is then flagged for confirmation.",
+        "keep": "Keep template text (verified normal-default)",
+        "mark": "Mark as [not dictated] for confirmation"
+      }
+    }
+  },
+  "footer": {
+    "checkingUpdates": "Checking for updates...",
+    "updateAvailableShort": "Update available",
+    "upToDate": "Up to date",
+    "updateCheckingDisabled": "Update Checking Disabled",
+    "downloading": "Downloading... {{progress}}%",
+    "installing": "Installing...",
+    "preparing": "Preparing...",
+    "checkForUpdates": "Check for updates",
+    "portableUpdateTitle": "Manual update required",
+    "portableUpdateMessage": "Portable installs cannot be updated automatically. Download the installer for your system below, run it, and install to the same folder — your Data/ folder (settings, models, recordings) is kept in place.",
+    "portableUpdateButton": "Download installer",
+    "portableUpdateBrowseMessage": "Portable installs cannot be updated automatically. Download the latest version for your system from GitHub Releases and install it to the same folder — your Data/ folder (settings, models, recordings) is kept in place.",
+    "portableUpdateBrowseButton": "Open GitHub Releases"
+  },
+  "whatsNew": {
+    "title": "New in RadDictate v{{version}}"
+  },
+  "common": {
+    "playbackPosition": "Playback position",
+    "resetSetting": "Reset {{setting}} to default",
+    "loading": "Loading...",
+    "delete": "Delete",
+    "close": "Close",
+    "open": "Open",
+    "copy": "Copy",
+    "clear": "Clear",
+    "noOptionsFound": "No options found"
+  },
+  "errors": {
+    "loadDirectory": "Error loading directory: {{error}}",
+    "micPermissionDeniedTitle": "Microphone Access Denied",
+    "micPermissionDenied": {
+      "generic": "Microphone access was denied by the operating system. Please grant microphone permission in your system settings.",
+      "windows": "Enable microphone access in Settings → Privacy & security → Microphone (including desktop app access).",
+      "macos": "Grant microphone access in System Settings → Privacy & Security → Microphone.",
+      "linux": "Grant microphone access in your system's sound or privacy settings."
+    },
+    "noInputDeviceTitle": "No Microphone Found",
+    "noInputDevice": "No audio input device was detected. Please connect a microphone or headset and try again.",
+    "microphoneSilentTitle": "Microphone Is Silent",
+    "microphoneSilent": "Your microphone sent only silence. Check that it isn't muted, or choose a different microphone in Settings.",
+    "recordingFailedTitle": "Failed to Start Recording",
+    "modelLoadFailed": "RadDictate couldn't load this model. Try again or choose a different one.",
+    "modelLoadFailedTitle": "Failed to Load Model",
+    "noModelSelected": "Download or select a model in Settings > Models.",
+    "noModelSelectedTitle": "No Model Selected",
+    "modelDownloadFailed": "Download failed",
+    "pasteFailedTitle": "Failed to Paste Text",
+    "pasteFailed": "Text could not be pasted into the active application.",
+    "pasteBlockedElevatedTitle": "Can't Paste into Admin Apps",
+    "pasteBlockedElevated": "The active application is running as administrator, so RadDictate can't paste into it. You can copy the transcript from History.",
+    "postProcessFailedTitle": "Pasted Without Post-Processing",
+    "postProcessFailed": "Post Process didn't finish, so the transcript was pasted as is.",
+    "filePostProcessFailedTitle": "Transcribed Without Post-Processing",
+    "filePostProcessFailed": "Post Process didn't finish, so the transcript was saved as is.",
+    "cloudChunkFailedTitle": "Dictation Chunk Failed",
+    "cloudChunkFailed": "A cloud dictation chunk request failed; RadDictate keeps the audio and retries it when the recording stops. Later speech is still being recorded.",
+    "fileTranscriptionFailedTitle": "File Transcription Failed",
+    "transcriptionFailedTitle": "Transcription Failed",
+    "transcriptionCopiedToClipboardTitle": "Transcript copied to clipboard",
+    "transcriptionCopiedToClipboardDescription": "The original report window is no longer active. Switch back to it and paste the transcript."
+  },
+  "notices": {
+    "errorOne": "{{n}} error",
+    "errorMany": "{{n}} errors",
+    "warningOne": "{{n}} warning",
+    "warningMany": "{{n}} warnings",
+    "errorsAndWarnings": "{{errors}}, {{warnings}}"
+  },
+  "appLanguage": {
+    "title": "Application Language",
+    "description": "Change the language of the RadDictate interface"
+  },
+  "theme": {
+    "title": "Application Theme",
+    "description": "Choose whether RadDictate follows your system theme or stays light or dark",
+    "options": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "overlay": {
+    "transcribing": "Transcribing...",
+    "processing": "Processing...",
+    "loadingModel": "Loading model..."
+  },
+  "secureInput": {
+    "blockedWithCulprit_one": "{{name}} may be blocking 1 shortcut",
+    "blockedWithCulprit_other": "{{name}} may be blocking {{count}} shortcuts",
+    "blockedNoCulprit_one": "macOS is temporarily blocking 1 shortcut",
+    "blockedNoCulprit_other": "macOS is temporarily blocking {{count}} shortcuts",
+    "recorderBlockedWithCulprit": "{{name}} may be blocking shortcut changes",
+    "recorderBlockedNoCulprit": "macOS is temporarily blocking shortcut changes",
+    "learnMore": "How to fix",
+    "recorderBlocked": "Can't record shortcuts right now — macOS Secure Input is blocking key events. Resolve the Secure Input warning first.",
+    "dismiss": "Dismiss"
+  },
+  "progressBar": {
+    "downloading": "Downloading...",
+    "downloadingMultiple": "{{count}} downloading..."
+  },
+  "smartCapture": {
+    "characters": "characters",
+    "clear": "Clear transcript",
+    "close": "Close SmartCapture",
+    "editorLabel": "Editable dictation transcript",
+    "enable": "Open automatically",
+    "enableDescription": "Open SmartCapture automatically whenever the mic starts. Without this you can still open it on demand with the SmartCapture hotkey.",
+    "finalReady": "Final transcript is ready. Your edits are preserved.",
+    "opacity": "Window opacity",
+    "opacityShort": "Opacity",
+    "placeholder": "Dictated text will appear here…",
+    "settingDescription": "A small floating editor for dictation. Press the SmartCapture hotkey at any time to open it; dictated text appears there instead of being typed into the report. Closing it (hotkey, Esc or the X) inserts its text at the cursor.",
+    "settingTitle": "SmartCapture floating microeditor",
+    "useFinal": "Insert final at cursor",
+    "windowTitle": "RadDictate SmartCapture",
+    "template": "Template",
+    "templateAuto": "(Auto-detect from findings)",
+    "fill": "Fill",
+    "fillTemplate": "Fill in the template fields and insert it at the cursor",
+    "openTemplates": "Open templates folder",
+    "fillTitle": "Fill in the template",
+    "insertAssembled": "Insert at cursor",
+    "cancel": "Cancel",
+    "generate": "Generate report",
+    "generating": "Generating…",
+    "generateFailed": "Report generation failed: {{error}}",
+    "reportReady": "Report generated. Review, edit, then close to insert it at the cursor.",
+    "nothingToGenerate": "Dictate or paste findings first.",
+    "copied": "Copied to clipboard.",
+    "dismissStatus": "Dismiss",
+    "templateByVoice": "Template selected by voice: {{name}}",
+    "templateNone": "(None — findings only)",
+    "choose": "(choose)",
+    "fillIncomplete": "Answer every choice field first: {{fields}}",
+    "templateFilled": "Template filled in at the cursor.",
+    "generatedFrom": "Generated from {{name}}.",
+    "reportWarnings": "{{count}} review warning(s) below.",
+    "findingsKept": "The dictated findings are kept.",
+    "restoreFindings": "Restore findings",
+    "discardFindings": "Discard the kept findings",
+    "findingsDiscarded": "The kept findings snapshot was discarded.",
+    "reportStale": "The editor changed while the report was generated. Review the generated report before replacing the current text.",
+    "reportStaleReady": "A generated report is waiting: the editor changed while it was generated.",
+    "useReport": "Replace text with this report",
+    "templateInserted": "Template inserted at the cursor.",
+    "templateChanged": "The text or template selection changed while the template loaded. Reopen Fill Template to try again.",
+    "fillChanged": "The text changed while the template was being filled, so nothing was inserted. Reopen Fill Template to try again.",
+    "carryForwardTitle": "Carry box content over to the next session",
+    "carryForward": "Keep after close",
+    "carryForwardDescription": "When off (default), the box clears itself after its text was inserted into the report on close, so the next study starts fresh; when on, it carries the text over to the next study until you delete it or press Clear.",
+    "copiedToClipboard": "Target window was not active; the text was copied to the clipboard instead. Paste it where needed, then clear the box."
+  }
+}

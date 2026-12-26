@@ -1,0 +1,26 @@
+name: Build RadDictate (Windows x64)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radiology-windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows-x64:
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: windows-latest
+      target: x86_64-pc-windows-msvc
+      build-args: ""
+      upload-artifacts: true
+      asset-prefix: "RadDictate"
+      sign-binaries: false
+      is-debug-build: false
+      no-cache: false
+      repository: ${{ github.repository }}
+      ref: ${{ github.ref }}
