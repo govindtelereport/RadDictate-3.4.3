@@ -20,7 +20,10 @@ const isClosingBoundary = (ch: string) => /[)\]}.,;:!?%°…’”]/u.test(ch);
 /** Does the text before the insertion point end in something a word can
  * glue to? Word characters and closing punctuation both qualify. */
 const endsInWordish = (text: string) => {
-  const last = Array.from(text).at(-1);
+  // Indexed access, not Array.prototype.at(): the project's tsconfig lib is
+  // ES2020 and CI's `tsc` rejects `at` as TS2550.
+  const chars = Array.from(text);
+  const last = chars[chars.length - 1];
   return last !== undefined && (isWordChar(last) || isClosingBoundary(last));
 };
 /** Does the inserted text start a word? */
