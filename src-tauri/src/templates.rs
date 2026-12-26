@@ -296,7 +296,7 @@ fn read_template_text_file(path: &std::path::Path) -> Result<String, String> {
     /// template; the cap bounds the read itself, not just the file's
     /// stated size, so a huge file cannot allocate before failing.
     const MAX_TEMPLATE_BYTES: u64 = 20 * 1024 * 1024;
-    let mut file =
+    let file =
         fs::File::open(path).map_err(|error| format!("Could not read the template: {error}"))?;
     let size = file
         .metadata()
@@ -390,7 +390,7 @@ fn read_docx_plain_text(path: &std::path::Path) -> Result<String, String> {
             MAX_DOCX_ENTRIES
         ));
     }
-    let mut document = archive
+    let document = archive
         .by_name("word/document.xml")
         .map_err(|error| format!("The template .docx has no document body: {error}"))?;
     // The zip entry's declared size is not trusted (L1): the body is read
