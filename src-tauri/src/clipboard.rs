@@ -3,7 +3,7 @@ use crate::input::{self, EnigoState};
 use crate::settings::TypingTool;
 use crate::settings::{get_settings, AppSettings, AutoSubmitKey, ClipboardHandling, PasteMethod};
 use enigo::{Direction, Enigo, Key, Keyboard};
-use log::{debug, info};
+use log::{debug, info, warn};
 use std::process::Command;
 #[cfg(target_os = "linux")]
 use std::sync::OnceLock;
@@ -122,7 +122,7 @@ pub(crate) fn is_target_window_foreground(_target_window: isize) -> bool {
 pub(crate) fn caps_lock_on() -> bool {
     use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyState, VK_CAPITAL};
     // The low bit is the toggle state; the high bit says the key is down.
-    (unsafe { GetKeyState(VK_CAPITAL) } as u16) & 0x0001 != 0
+    (unsafe { GetKeyState(VK_CAPITAL.0 as i32) } as u16) & 0x0001 != 0
 }
 
 #[cfg(not(target_os = "windows"))]
