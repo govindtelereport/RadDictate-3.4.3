@@ -253,23 +253,83 @@ jobs:
       # The separate `cargo check` step was removed: the test step below compiles
       # the same code, and running both doubled the Rust compile time.
 
-      # The lib test executable links transcribe-cpp/ggml dynamically. build.rs
-      # stages those DLLs into src-tauri/transcribe-libs/ (for the installer), which
-      # is not next to the test exe, so Windows fails with 0xc0000135
-      # (STATUS_DLL_NOT_FOUND) at process start. Put the staged dir on PATH.
+      # Bundle the VC++ runtime app-local so Handy starts on machines without a
+      # current Microsoft redistributable. build.rs stages DLLs from these dirs
+      # into transcribe-libs/, using the same VS install that compiled the code.
+      # x64 also needs vcomp140.dll for ggml OpenMP; ARM64 disables OpenMP.
+      # Run before the Rust test step so the matching VS VC++ runtime DLLs are
+      # available to the test binary too.
+      - name: Locate VC++ runtime redist for app-local bundling (Windows)
+        if: contains(inputs.platform, 'windows')
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsRoot = & $vswhere -latest -products * -property installationPath
+          if (-not $vsRoot) { throw "vswhere found no Visual Studio installation" }
+          $versionFile = Join-Path $vsRoot "VC\Auxiliary\Build\Microsoft.VCRedistVersion.default.txt"
+          $redistVersion = (Get-Content $versionFile).Trim()
+          $arch = if ("${{ inputs.target }}" -like "aarch64*") { "arm64" } else { "x64" }
+          $archDir = Join-Path $vsRoot "VC\Redist\MSVC\$redistVersion\$arch"
+          if (-not (Test-Path $archDir)) { throw "VC++ redist arch dir not found: $archDir" }
+          # Glob the VC generation folder; the runtime DLL names stay ABI-stable.
+          $crt = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.CRT" |
+            Sort-Object Name | Select-Object -Last 1
+          if (-not $crt -or -not (Test-Path (Join-Path $crt.FullName "msvcp140.dll"))) {
+            throw "VC++ CRT redist dir not found or incomplete under: $archDir"
+          }
+          $dirs = $crt.FullName
+          if ($arch -eq "x64") {
+            $omp = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.OpenMP" |
+              Sort-Object Name | Select-Object -Last 1
+            if (-not $omp -or -not (Test-Path (Join-Path $omp.FullName "vcomp140.dll"))) {
+              throw "VC++ OpenMP redist dir not found or incomplete under: $archDir"
+            }
+            $dirs = "$($crt.FullName);$($omp.FullName)"
+          }
+          Write-Host "HANDY_VC_REDIST_DIRS=$dirs"
+          Add-Content -Path $env:GITHUB_ENV -Value "HANDY_VC_REDIST_DIRS=$dirs"
+
+      # The lib test executable links transcribe-cpp/ggml dynamically and uses the
+      # VS toolset's VC++ runtime. Putting transcribe-libs on PATH alone is not
+      # enough because Windows searches C:\Windows\System32 BEFORE PATH and loads
+      # an older system msvcp140.dll (0xc0000139 STATUS_ENTRYPOINT_NOT_FOUND).
+      # Copy both the staged DLLs and matching VC++ redist DLLs next to the test
+      # executable so Windows resolves them first.
       - name: Run Rust library regression tests (Windows x64)
         if: contains(inputs.platform, 'windows') && contains(inputs.target, 'x86_64-pc-windows-msvc')
         shell: pwsh
         run: |
           $libs = Join-Path $env:GITHUB_WORKSPACE 'src-tauri\transcribe-libs'
           $env:PATH = "$libs;$env:PATH"
-          # Pre-build the test binary so the staging dir exists before the PATH check.
-          cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --no-run
+          # Pre-build the test binary so build.rs stages the runtime DLLs and we can
+          # locate the exact output directory of the compiled test executable.
+          $cargoJson = cargo test --manifest-path src-tauri/Cargo.toml --lib --locked --no-run --message-format=json-render-diagnostics
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path $libs)) { throw "Expected staged runtime DLLs at $libs" }
-          Write-Host "Runtime DLLs on PATH from ${libs}:"
-          Get-ChildItem $libs -Filter *.dll | ForEach-Object { Write-Host "  $($_.Name)" }
+
+          $testExe = $cargoJson |
+            ForEach-Object { try { $_ | ConvertFrom-Json } catch { $null } } |
+            Where-Object { $_.reason -eq 'compiler-artifact' -and $_.profile.test -eq $true -and $_.executable } |
+            Select-Object -Last 1 -ExpandProperty executable
+          if (-not $testExe -or -not (Test-Path $testExe)) {
+            throw "Could not locate built Rust lib test executable"
+          }
+          $testDir = Split-Path -Parent $testExe
+
+          Copy-Item -Path (Join-Path $libs '*.dll') -Destination $testDir -Force
+          if ($env:HANDY_VC_REDIST_DIRS) {
+            foreach ($dir in ($env:HANDY_VC_REDIST_DIRS -split ';' | Where-Object { $_ })) {
+              if (Test-Path $dir) {
+                Copy-Item -Path (Join-Path $dir '*.dll') -Destination $testDir -Force
+              }
+            }
+          }
+
+          Write-Host "Runtime DLLs staged next to test executable (${testDir}):"
+          Get-ChildItem $testDir -Filter *.dll | Sort-Object Name | ForEach-Object { Write-Host "  $($_.Name)" }
           cargo test --manifest-path src-tauri/Cargo.toml --lib --locked -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: import Apple Developer Certificate
         if: contains(inputs.platform, 'macos') && inputs.sign-binaries
@@ -351,41 +411,6 @@ jobs:
           #     codegen — so disabling OpenMP is safe here and avoids shipping or
           #     statically linking libomp.
           echo "TRANSCRIBE_CMAKE_ARGS=-DGGML_NATIVE=OFF -DGGML_OPENMP=OFF" >> $env:GITHUB_ENV
-
-      # Bundle the VC++ runtime app-local so Handy starts on machines without a
-      # current Microsoft redistributable. build.rs stages DLLs from these dirs
-      # into transcribe-libs/, using the same VS install that compiled the code.
-      # x64 also needs vcomp140.dll for ggml OpenMP; ARM64 disables OpenMP.
-      - name: Locate VC++ runtime redist for app-local bundling (Windows)
-        if: contains(inputs.platform, 'windows')
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vsRoot = & $vswhere -latest -products * -property installationPath
-          if (-not $vsRoot) { throw "vswhere found no Visual Studio installation" }
-          $versionFile = Join-Path $vsRoot "VC\Auxiliary\Build\Microsoft.VCRedistVersion.default.txt"
-          $redistVersion = (Get-Content $versionFile).Trim()
-          $arch = if ("${{ inputs.target }}" -like "aarch64*") { "arm64" } else { "x64" }
-          $archDir = Join-Path $vsRoot "VC\Redist\MSVC\$redistVersion\$arch"
-          if (-not (Test-Path $archDir)) { throw "VC++ redist arch dir not found: $archDir" }
-          # Glob the VC generation folder; the runtime DLL names stay ABI-stable.
-          $crt = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.CRT" |
-            Sort-Object Name | Select-Object -Last 1
-          if (-not $crt -or -not (Test-Path (Join-Path $crt.FullName "msvcp140.dll"))) {
-            throw "VC++ CRT redist dir not found or incomplete under: $archDir"
-          }
-          $dirs = $crt.FullName
-          if ($arch -eq "x64") {
-            $omp = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.OpenMP" |
-              Sort-Object Name | Select-Object -Last 1
-            if (-not $omp -or -not (Test-Path (Join-Path $omp.FullName "vcomp140.dll"))) {
-              throw "VC++ OpenMP redist dir not found or incomplete under: $archDir"
-            }
-            $dirs = "$($crt.FullName);$($omp.FullName)"
-          }
-          Write-Host "HANDY_VC_REDIST_DIRS=$dirs"
-          Add-Content -Path $env:GITHUB_ENV -Value "HANDY_VC_REDIST_DIRS=$dirs"
 
       # MSI packaging verifies bundled .dll/.exe resources with signtool before
       # custom signing. Tauri's SDK lookup has no ARM64 host mapping, so pass
